@@ -8,10 +8,10 @@ class Feed < ApplicationRecord
   scope :never_fetched, -> { where(last_fetched_at: nil) }
 
   def parsed_feed
-    RSS::Praser.parse(fetch_feed)
+    RSS::Parser.parse(fetch_feed)
   end
 
   def fetch_feed
-    URI.open(feed.url).read
+    URI.open(url).read
   end
 end

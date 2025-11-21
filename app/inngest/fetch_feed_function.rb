@@ -2,7 +2,7 @@ class FetchFeedFunction < Inngest::Function
   trigger event: "rss_feeds/fetch"
 
   def perform(event, context)
-    feed = Feed.find(event.data["value"])
+    feed = Feed.find(event.data["id"])
     return unless feed
 
     feed.parsed_feed.items.each do |item|
