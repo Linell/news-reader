@@ -1,0 +1,47 @@
+<div class="min-h-screen flex flex-col">
+  <!-- Subtle gradient background -->
+  <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 pointer-events-none"></div>
+
+  <!-- Navigation -->
+  <nav class="relative z-10 px-6 py-6">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <div class="text-sm text-slate-400">
+        <span class="text-emerald-400">&gt;</span> news-reader
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <main class="relative z-10 flex-1 flex items-center justify-center px-6">
+    <div class="max-w-4xl mx-auto text-center space-y-8">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/50 border border-slate-800 text-xs text-slate-400">
+        <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+        ETL with Inngest and Rails
+      </div>
+
+      <!-- Main heading -->
+      <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-slate-100 to-slate-400">
+          RSS Feed Processing
+        </span>
+        <br />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">
+          (but it's cool)
+        </span>
+      </h1>
+
+      <!-- Description -->
+      <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        A simple ETL system built with
+        <a href="https://inngest.com" target="_blank" class="text-emerald-300 hover:text-emerald-600 transition-colors decoration-emerald-400/30 hover:decoration-emerald-600">
+          Inngest.
+        </a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="relative z-10 px-6 py-8 text-center text-sm text-slate-500">
+    Built with Rails + Inngest
+  </footer>
+</div>
