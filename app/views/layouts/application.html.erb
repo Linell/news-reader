@@ -19,6 +19,7 @@
   </head>
 
   <body class="font-mono bg-slate-950 text-slate-100 min-h-screen">
+    <%= render "shared/navigation" unless controller_name == 'pages' && action_name == 'index' %>
     <%= yield %>
   </body>
 </html>

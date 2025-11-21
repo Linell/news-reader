@@ -1,0 +1,80 @@
+<div class="min-h-screen">
+  <div class="max-w-4xl mx-auto px-6 py-8">
+    <div class="mb-8">
+      <%= link_to feed_path(@story.feed), class: "inline-flex items-center gap-2 text-sm text-slate-400 hover:text-emerald-400 transition-colors mb-4" do %>
+        <span>←</span>
+        <span>Back to <%= @story.feed.name %></span>
+      <% end %>
+
+      <div class="mb-6">
+        <%= link_to feed_path(@story.feed), class: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800/50 border border-slate-700 text-xs text-slate-400 hover:text-emerald-400 hover:border-emerald-400/50 transition-colors" do %>
+          <span class="w-1 h-1 bg-emerald-400 rounded-full"></span>
+          <%= @story.feed.name %>
+        <% end %>
+      </div>
+
+      <h1 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-100 to-slate-400 mb-6 leading-tight">
+        <%= @story.title %>
+      </h1>
+
+      <div class="flex flex-wrap items-center gap-4 text-sm text-slate-500 mb-8 pb-8 border-b border-slate-800">
+        <% if @story.author.present? %>
+          <div class="flex items-center gap-2">
+            <span class="text-slate-600">by</span>
+            <span class="text-slate-400"><%= @story.author %></span>
+          </div>
+        <% end %>
+
+        <% if @story.published_at.present? %>
+          <% if @story.author.present? %>
+            <span>•</span>
+          <% end %>
+          <div class="flex items-center gap-2">
+            <span class="text-slate-600">published</span>
+            <span class="text-slate-400"><%= @story.published_at.strftime("%B %d, %Y at %I:%M %p") %></span>
+          </div>
+        <% end %>
+
+        <% if @story.url.present? %>
+          <% if @story.author.present? || @story.published_at.present? %>
+            <span>•</span>
+          <% end %>
+          <%= link_to @story.url, target: "_blank", rel: "noopener noreferrer", class: "inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors" do %>
+            <span>View Original</span>
+            <span class="text-xs">↗</span>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+
+    <% if @story.content.present? %>
+      <div class="prose prose-invert prose-slate max-w-none">
+        <div class="text-slate-300 leading-relaxed space-y-4">
+          <%= simple_format(@story.content, class: "text-slate-300") %>
+        </div>
+      </div>
+    <% else %>
+      <div class="text-center py-12">
+        <p class="text-slate-500 text-sm">
+          No content available for this story.
+          <% if @story.url.present? %>
+            <%= link_to "View the original article", @story.url, target: "_blank", rel: "noopener noreferrer", class: "text-emerald-400 hover:text-emerald-300 transition-colors" %> for more details.
+          <% end %>
+        </p>
+      </div>
+    <% end %>
+
+    <div class="mt-12 pt-8 border-t border-slate-800">
+      <div class="flex items-center justify-between text-xs text-slate-600">
+        <div>
+          Story ID: <%= @story.id %>
+        </div>
+        <% if @story.guid.present? %>
+          <div class="font-mono truncate max-w-md">
+            GUID: <%= truncate(@story.guid, length: 50) %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

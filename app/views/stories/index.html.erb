@@ -1,0 +1,66 @@
+<div class="min-h-screen">
+  <div class="max-w-6xl mx-auto px-6 py-8">
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-100 to-slate-400 mb-2">
+        All Stories
+      </h1>
+      <p class="text-slate-400 text-sm">
+        Recent stories from all feeds
+      </p>
+    </div>
+
+    <% if @stories.any? %>
+      <div class="space-y-3">
+        <% @stories.each do |story| %>
+          <%= link_to story_path(story), class: "block p-5 rounded-lg bg-slate-900/50 border border-slate-800 hover:border-emerald-400/50 transition-colors group" do %>
+            <div class="flex items-start justify-between gap-4 mb-2">
+              <h2 class="text-lg font-bold text-slate-100 group-hover:text-emerald-400 transition-colors flex-1">
+                <%= story.title %>
+              </h2>
+              <% if story.url.present? %>
+                <span class="text-emerald-400/50 group-hover:text-emerald-400 transition-colors text-sm">→</span>
+              <% end %>
+            </div>
+
+            <div class="flex items-center gap-3 text-xs text-slate-500 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-800/50 border border-slate-700 text-slate-400">
+                <span class="w-1 h-1 bg-emerald-400 rounded-full"></span>
+                <%= story.feed.name %>
+              </span>
+
+              <% if story.author.present? %>
+                <span>•</span>
+                <span>by <%= story.author %></span>
+              <% end %>
+
+              <% if story.published_at.present? %>
+                <span>•</span>
+                <span><%= time_ago_in_words(story.published_at) %> ago</span>
+              <% end %>
+            </div>
+
+            <% if story.content.present? %>
+              <p class="text-sm text-slate-400 leading-relaxed line-clamp-2">
+                <%= truncate(strip_tags(story.content), length: 200) %>
+              </p>
+            <% end %>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="text-center py-16">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-900/50 border border-slate-800 mb-4">
+          <span class="text-2xl text-slate-600">📰</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-300 mb-2">No stories yet</h3>
+        <p class="text-slate-500 text-sm mb-6">
+          Add some feeds and fetch their content to see stories here
+        </p>
+        <%= link_to feeds_path, class: "inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-400 hover:bg-emerald-500 text-slate-950 font-bold text-sm transition-colors" do %>
+          <span>View Feeds</span>
+          <span>→</span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
